@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CUI - Jukwaa la Kijamii kwa Watoto Maalum</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f7ff;
+      color: #111827;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #edf2ff 0%, #f8fafc 100%);
+    }
+    .hero {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0 24px;
+    }
+    .site-header {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #1e3a8a;
+      text-decoration: none;
+    }
+    .logo span {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #4338ca;
+      color: white;
+      font-size: 1.05rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .nav-links a {
+      color: #334155;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color .18s ease;
+    }
+    .nav-links a:hover {
+      color: #4338ca;
+    }
+    .site-footer {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto 24px;
+      padding: 24px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      color: #475569;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #475569;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+    .footer-links a:hover {
+      color: #1e3a8a;
+    }
+    .footer-social {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(67, 56, 202, 0.12);
+      color: #4338ca;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .footer-social a:hover {
+      transform: translateY(-2px);
+      background: rgba(67, 56, 202, 0.18);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      margin: 0 0 18px;
+      line-height: 1.05;
+      color: #1e3a8a;
+    }
+    .hero-copy p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin: 0 0 28px;
+      max-width: 640px;
+      color: #334155;
+    }
+    .hero-copy .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .button-primary,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: none;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .button-primary {
+      background: #4338ca;
+      color: white;
+      box-shadow: 0 20px 45px rgba(67, 56, 202, 0.18);
+    }
+    .button-primary:hover {
+      transform: translateY(-1px);
+      background: #3730a3;
+    }
+    .button-secondary {
+      background: rgba(67, 56, 202, 0.08);
+      color: #3730a3;
+    }
+    .button-secondary:hover {
+      transform: translateY(-1px);
+      background: rgba(67, 56, 202, 0.15);
+    }
+    .hero-visual {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+    .hero-card {
+      border-radius: 24px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.08);
+      min-height: 220px;
+      position: relative;
+    }
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-card.small {
+      min-height: 140px;
+    }
+    .features {
+      width: min(1080px, calc(100% - 32px));
+      margin: 48px auto 64px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .feature {
+      background: white;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.06);
+      min-height: 200px;
+    }
+    .feature h3 {
+      margin: 0 0 12px;
+      color: #1e40af;
+      font-size: 1.15rem;
+    }
+    .feature p {
+      margin: 0;
+      color: #475569;
+      line-height: 1.75;
+    }
+    .highlight {
+      display: inline-flex;
+      margin-top: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 680px) {
+      .hero-visual,
+      .features {
+        grid-template-columns: 1fr;
+      }
+      .hero-copy .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#">
+      <span>C</span>
+      CUI Community
+    </a>
+    <div class="nav-links">
+      <a href="#community">Jamii</a>
+      <a href="register.html">Sajili</a>
+    </div>
+  </header>
+  <main class="hero">
+    <div class="hero-grid">
+      <section class="hero-copy">
+        <div class="highlight">CUI - Jukwaa la Kijamii kwa Watoto Maalum</div>
+        <h1>Ungana, sahaulika, na kusaidia watoto wenye mahitaji maalum.</h1>
+        <p>Jenga jumuiya ya upendo na msaada kwa watoto wenye vipaji tofauti. Pata habari, rasilimali, mijadala ya wazazi na vitu muhimu vya maendeleo ya kijamii.</p>
+        <div class="actions">
+          <a class="button-primary" href="register.html">Jisajili Sasa</a>
+          <a class="button-secondary" href="#community">Jifunze Zaidi</a>
+        </div>
+      </section>
+      <section class="hero-visual">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80" alt="Watoto wakicheza pamoja" />
+        </div>
+        <div class="hero-card small">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=80" alt="Mkutano wa familia" />
+        </div>
+        <div class="hero-card small">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=700&q=80" alt="Mtoto anapata msaada" />
+        </div>
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80" alt="Jamii ya msaada" />
+        </div>
+      </section>
+    </div>
+  </main>
+  <section id="community" class="features">
+    <article class="feature">
+      <h3>Jamii yenye Urahisi</h3>
+      <p>Ungana na wazazi, walimu, na watendaji wa afya kwa mazungumzo ya moja kwa moja, vikundi vya msaada, na mapendekezo ya matibabu.</p>
+    </article>
+    <article class="feature">
+      <h3>Rasilimali za Maendeleo</h3>
+      <p>Pata vyombo vya kujifunzia, shughuli za ubunifu, na mwongozo wa kukuza ustawi wa watoto wenye mahitaji maalum.</p>
+    </article>
+    <article class="feature">
+      <h3>Matangazo ya Matukio</h3>
+      <p>Shiriki hafla za kijamii, semina za msaada, na programu za elimu kwa ajili ya familia na watoto.</p>
+    </article>
+  </section>
+  <footer class="site-footer">
+    <p>© 2026 CUI. Tovuti ya kijamii kwa ajili ya kusaidia watoto wenye mahitaji maalum.</p>
+    <div class="footer-links">
+      <a href="#">Konditions</a>
+      <a href="#">Sera ya Faragha</a>
+      <a href="#">Wasiliana</a>
+    </div>
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Twitter">t</a>
+      <a href="#" aria-label="Instagram">i</a>
+    </div>
+  </footer>
+</body>
+</html>
